@@ -2132,9 +2132,12 @@
 
     function simulateSeason() {
       const sess = state.session;
+      if (!sess) return;
       const squadArr = getSquadArray();
-      if (!sess || squadArr.length !== 11) {
-        showToast("Complete all 11 exact positions before simulating!", "rose");
+      const benchArr = getBenchArray();
+      const reqBench = getBenchSlots(sess.difficulty).length;
+      if (squadArr.length !== 11 || benchArr.length !== reqBench) {
+        showToast(`Complete Starting XI (11/11)${reqBench ? ` and Bench (${benchArr.length}/${reqBench})` : ""} before simulating!`, "rose");
         return;
       }
 
